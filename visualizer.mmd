@@ -1,0 +1,31 @@
+graph TD
+    subgraph "User Interaction"
+        U[User on Telegram] -->|Commands/Raw Text| TB[Telegram Bot]
+    end
+
+    subgraph "WRS-OS Agent Node (Local or Cloud)"
+        TB -->|Webhook| TA[Telegram Adapter]
+        TA -->|Parse Command/Text| K[WRS-OS Kernel]
+        
+        subgraph "Kernel Modules"
+            K -->|SSD Logic| SSD[State-Space Discovery Engine]
+            K -->|BPU Logic| BPU[BPU-T1 Nurse Logic]
+            K -->|STV Calculation| STV[STV Calculator]
+        end
+        
+        K -->|Read/Write| WS[(Local worldState.json)]
+    end
+
+    subgraph "Federation & Integration"
+        K -->|Broadcast STV Event| FM[Federation Manager]
+        FM -->|/federate POST| PN[Peer WRS-OS Nodes]
+        PN -->|Sync State| FM
+        K -->|Adapter Interface| EA[Other Adapters - EHR, Lab, etc.]
+    end
+
+    style K fill:#0ea5e9,stroke:#0284c7,color:#fff
+    style WS fill:#1e293b,stroke:#0ea5e9,color:#fff
+    style SSD fill:#8b5cf6,stroke:#7c3aed,color:#fff
+    style BPU fill:#ec4899,stroke:#db2777,color:#fff
+    style STV fill:#22c55e,stroke:#16a34a,color:#fff
+    style PN fill:#f59e0b,stroke:#d97706,color:#fff

@@ -1,0 +1,6 @@
+node_modules/
+.env
+worldState.json
+agent.log
+*.zip
+.DS_Store
